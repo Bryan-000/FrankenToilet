@@ -1,17 +1,18 @@
 ﻿namespace FrankenToilet.Config
 
 open System
+open PluginConfig.API.Fields
 
 type PlonkPanel(parentPanel) as panel =
-    inherit Panel(parentPanel, "Plonk", "Plonk_panel")
+    inherit Panel(parentPanel, "Plonk")
 
-    member val GravitySwapType = Dropdown(panel, "Gravity swap type", "Plonk.GravitySwapType", GravitySwapTypes.PlayerOnly)
+    member val GravitySwapType = EnumField(panel, "Gravity swap type", "Plonk.GravitySwapType", GravitySwapTypes.PlayerOnly)
 
-    member val EnableGravitySwapOnJump       = Bool(panel, "Enable random gravity swap on jump", "Plonk.EnableGravitySwapOnJump", false)
-    member val EnableRandomGravitySwapOnTime = Bool(panel, "Enable random gravity swap on time", "Plonk.EnableRandomGravitySwapOnTime", true)
+    member val EnableGravitySwapOnJump       = Bool(panel, "Random gravity swap on jump", false)
+    member val EnableRandomGravitySwapOnTime = Bool(panel, "Random gravity swap on time", true)
 
-    member val RandomGravitySwapMaxTime = Float(panel, "Random gravity swap maximum time (in seconds)", "Plonk.RandomGravitySwapMaxTime", 10f)
-    member val RandomGravitySwapMinTime = Float(panel, "Random gravity swap minimum time (in seconds)", "Plonk.RandomGravitySwapMinTime", 1f)
+    member val RandomGravitySwapMaxTime = Float(panel, "Random gravity swap maximum time (in seconds)", 10f)
+    member val RandomGravitySwapMinTime = Float(panel, "Random gravity swap minimum time (in seconds)", 1f)
 
 and [<Flags>] GravitySwapTypes =
     | None       = 0b00

@@ -2,8 +2,8 @@
     
     <PropertyGroup Label="HEY LOOK HERE SET THE STUFF HERE IGNORE EVERYTHING BELOW THIS">
         <!-- Ensure that this has BepInEx installed -->
-        <UltrakillDir>C:/Program Files (x86)/Steam/steamapps/common/ULTRAKILL/</UltrakillDir>
-        <PluginConfigPath>$(UltrakillDir)BepInEx/plugins/PluginConfigurator/PluginConfigurator.dll</PluginConfigPath>
+        <UltrakillDir>D:\Steam\steamapps\common\ULTRAKILL\</UltrakillDir>
+        <PluginConfigPath>$(UltrakillDir)BepInEx\plugins\PluginConfigurator\</PluginConfigPath>
     </PropertyGroup>
 
     
@@ -35,7 +35,12 @@
     
     <ItemGroup>
         <Reference Include="PluginConfigurator">
-            <HintPath>$(PluginConfigPath)</HintPath>
+            <HintPath>$(PluginConfigPath)\PluginConfigurator.dll</HintPath>
+            <Private>false</Private>
+            <CopyLocal>false</CopyLocal>
+        </Reference>
+        <Reference Include="PluginConfiguratorComponents">
+            <HintPath>$(PluginConfigPath)\PluginConfiguratorComponents.dll</HintPath>
             <Private>false</Private>
             <CopyLocal>false</CopyLocal>
         </Reference>
@@ -93,6 +98,7 @@
         </Reference>
 
         <Publicize Include="Assembly-CSharp" />
+        <Publicize Include="PluginConfigurator:PluginConfig.API.ConfigField.guid" />
     </ItemGroup>
     
 </Project>

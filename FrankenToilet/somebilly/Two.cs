@@ -59,7 +59,7 @@ namespace FrankenToilet.somebilly {
 
         void Update() {
             currentTime += Time.deltaTime;
-            if (currentTime >= time) {
+            if (currentTime >= time && ConfigManager.SomeBilly.EnableLustPeggle2Gifs.value) {
                 currentTime = 0f;
                 Two.SpawnTwo();
             }

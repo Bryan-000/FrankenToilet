@@ -1,4 +1,4 @@
-#pragma warning disable CS8618
+﻿#pragma warning disable CS8618
 using FrankenToilet.Core;
 using BepInEx;
 using UnityEngine;
@@ -17,7 +17,7 @@ namespace FrankenToilet.somebilly {
         public static AssetBundle Assets;
         public static Texture2D ConfettiTexture;
         public static Dictionary<string, AudioClip> Voices = new Dictionary<string, AudioClip>();
-        
+
         public static AssetBundle LoadBundle(string resourceName) {
             Assembly assembly = Assembly.GetExecutingAssembly();
             using Stream stream = assembly.GetManifestResourceStream(resourceName);
@@ -25,7 +25,7 @@ namespace FrankenToilet.somebilly {
                 LogHelper.LogError($"Embedded resource '{resourceName}' not found");
                 return null;
             }
-            
+
             var resourceStream = assembly.GetManifestResourceStream(resourceName);
             return AssetBundle.LoadFromStream(resourceStream);
         }
@@ -60,7 +60,7 @@ namespace FrankenToilet.somebilly {
 
         // minotaur is added twice because
         public void AddAndPlayVoice(GameObject obj, AudioClip voice, float volume = 0.65f) {
-            if (voice == null) {
+            if (voice == null || !ConfigManager.SomeBilly.EnableVoiceNarration.value) {
                 return;
             }
 

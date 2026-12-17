@@ -1,6 +1,6 @@
 ﻿namespace FrankenToilet.Config
 
 type DolfeLivePanel(parentPanel) as panel =
-    inherit Panel(parentPanel, "DolfeLive", "dolfelive_panel")
+    inherit Panel(parentPanel, "DolfeLive")
 
-    member val EnableSin = Bool(panel, "Enable Sin (Grace)", "dolfelive.EnableSin", true)
+    member val EnableSin = Bool(panel, "Enable Sin (Grace)", true)

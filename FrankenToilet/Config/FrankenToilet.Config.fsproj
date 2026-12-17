@@ -12,7 +12,7 @@
 
     <ItemGroup>
         <Compile Include="Common.fs" />
-        
+
         <Compile Include="AlmaPanel.fs" />
         <Compile Include="BananaStudioPanel.fs" />
         <Compile Include="BlaixenUPanel.fs" />
@@ -26,6 +26,7 @@
         <Compile Include="GreycsontPanel.fs" />
         <Compile Include="LakeullPanel.fs" />
         <Compile Include="PlonkPanel.fs" />
+        <Compile Include="SomeBilly.fs" />
     </ItemGroup>
 
 </Project>

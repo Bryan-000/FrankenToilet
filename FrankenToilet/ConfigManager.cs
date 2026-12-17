@@ -1,25 +1,26 @@
 ﻿namespace FrankenToilet;
 
-using PluginConfig.API;
 using FrankenToilet.Config;
+using PluginConfig.API;
 
 public static class ConfigManager
 {
     public static PluginConfigurator? config;
 
-    public static AlmaPanel Alma;
-    public static BananaStudioPanel BananaStudio;
-    public static BlaixenUPanel BlaixenU;
-    public static BobTheCornPanel BobTheCorn;
-    public static BryanPanel Bryan;
-    public static DolfeLivePanel DolfeLive;
-    public static DoomahRealPanel Doomah;
-    public static DuvizPanel Duviz;
-    public static EarthlingPanel Earthling;
-    public static FlazhikPanel Flazhik;
-    public static GreycsontPanel Greycsont;
-    public static LakeullPanel Lakeull;
-    public static PlonkPanel Plonk;
+    public static AlmaPanel           Alma           = null!;
+    public static BananaStudioPanel   BananaStudio   = null!;
+    public static BlaixenUPanel       BlaixenU       = null!;
+    public static BobTheCornPanel     BobTheCorn     = null!;
+    public static BryanPanel          Bryan          = null!;
+    public static DolfeLivePanel      DolfeLive      = null!;
+    public static DoomahRealPanel     Doomah         = null!;
+    public static DuvizPanel          Duviz          = null!;
+    public static EarthlingPanel      Earthling      = null!;
+    public static FlazhikPanel        Flazhik        = null!;
+    public static GreycsontPanel      Greycsont      = null!;
+    public static LakeullPanel        Lakeull        = null!;
+    public static PlonkPanel          Plonk          = null!;
+    public static SomeBillyPanel      SomeBilly      = null!;
 
     public static void Initialize()
     {
@@ -27,6 +28,7 @@ public static class ConfigManager
             return;
 
         config = PluginConfigurator.Create(MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_GUID);
+        config.rootPanel.guid = MyPluginInfo.PLUGIN_GUID;
 
                 Alma = new(config.rootPanel);
         BananaStudio = new(config.rootPanel);
@@ -41,5 +43,6 @@ public static class ConfigManager
            Greycsont = new(config.rootPanel);
              Lakeull = new(config.rootPanel);
                Plonk = new(config.rootPanel);
+           SomeBilly = new(config.rootPanel);
     }
 }

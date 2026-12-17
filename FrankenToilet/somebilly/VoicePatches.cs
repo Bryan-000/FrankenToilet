@@ -1,4 +1,4 @@
-#pragma warning disable CS8618
+﻿#pragma warning disable CS8618
 using FrankenToilet.Core;
 using HarmonyLib;
 using UnityEngine.SceneManagement;

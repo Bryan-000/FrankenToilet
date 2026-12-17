@@ -1,4 +1,4 @@
-#pragma warning disable CS8618
+﻿#pragma warning disable CS8618
 using FrankenToilet.Core;
 using UnityEngine;
 using UnityObject = UnityEngine.Object;
@@ -15,7 +15,7 @@ namespace FrankenToilet.somebilly {
         [EntryPoint]
         public static void Initialize() {
             LogHelper.LogInfo("SOMETHING MALICIOUS IS BREWING...");
-            SceneManager.sceneLoaded += new UnityAction<Scene, LoadSceneMode>(OnSceneLoaded);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         public static void OnSceneLoaded(Scene scene, LoadSceneMode lsm) {

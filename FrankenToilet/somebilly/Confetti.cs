@@ -1,4 +1,4 @@
-#pragma warning disable CS8618
+﻿#pragma warning disable CS8618
 using FrankenToilet.Core;
 using HarmonyLib;
 using UnityEngine;
@@ -22,6 +22,10 @@ namespace FrankenToilet.somebilly {
         }
 
         public static GameObject DoConfetti() {
+            if (!ConfigManager.SomeBilly.EnableUltrakillStyleConfetti.value) {
+                return null;
+            }
+
             Transform canvas = Confetti.GetCanvas();
 
             if (canvas == null) {
