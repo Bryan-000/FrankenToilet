@@ -38,11 +38,11 @@ public sealed class EmuOtori : MonoBehaviour
             gameObject.transform.position = new Vector3(x, y);
         }
 
-        if (duplicateTimer.Elapsed.TotalSeconds >= 60)
+        if (duplicateTimer.Elapsed.TotalSeconds >= 60 && !ConfigManager.Mercy.SugoiPopup)
         {
             Helper.CreateImage<EmuOtori>("Emu Otori", WIDTH, HEIGHT);
             duplicateTimer.Restart();
         }
-        if (NewMovement.instance.dead) Destroy(gameObject);
+        if (NewMovement.instance.dead || !!ConfigManager.Mercy.SugoiPopup) Destroy(gameObject);
     }
 }

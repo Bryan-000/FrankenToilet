@@ -58,6 +58,17 @@ public class PopupManager : MonoBehaviour
 
 public class Popup : MonoBehaviour
 {
+    float creationTime = Time.realtimeSinceStartup;
+    float aliveFor => Time.realtimeSinceStartup - creationTime;
+
+    private void Update()
+    {
+        if (aliveFor > !ConfigManager.BlaixenU.PopupsLifespanTime)
+        {
+            Destroy(gameObject);
+        }
+    }
+
     private void OnEnable()
     {
         PopupManager.TotalPopups++;

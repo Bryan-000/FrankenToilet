@@ -561,7 +561,7 @@ public static class MainThingy
                     "Assets/Textures/UI/Spawn Menu/Red_Altar.png");
             }
             VideoClip randomClip = ads[Random.Range(0, ads.Count)];
-            if(frankenCanvas != null && !ConfigManager.BananaStudio.EnableAdsOnDeath)
+            if(frankenCanvas != null && !ConfigManager.BananaStudio.EnableAdsOnDeath && Random.Range(1, 101) <= (int)!ConfigManager.BananaStudio.ShowAdsChance)
             {
                 VideoPlayer plr = frankenCanvas.transform.Find("VideoStuff/AddTime!/Video").GetComponent<VideoPlayer>();
                 plr.clip = randomClip;

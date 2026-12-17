@@ -10,7 +10,6 @@ type LakeullPanel(parentPanel) as panel =
 and ItemsPanel(parentPanel) as panel =
     inherit Panel(parentPanel, "Items")
     
-    // member val Bleh = Bool(panel, "Bleh", "lakeullitems.Bleh", true)
     member val KillYourself    = Bool(panel, "Self destruct/kill yourself item", true)
     member val BigFuckAssCoin  = Bool(panel, "Big fucking coin item", true)
     member val EnableIglooItem = Bool(panel, "Enable igloo item", true)

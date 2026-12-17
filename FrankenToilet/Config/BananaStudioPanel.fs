@@ -4,7 +4,6 @@ type BananaStudioPanel(parentPanel) as panel =
     inherit Panel(parentPanel, "BananaStudio")
 
     member val EnableAchievements          = Bool(panel, "Enable minecraft style achievements",      true)
-    member val EnableAdsOnDeath            = Bool(panel, "Enable ads on death",                      true)
     member val EnablePlayerBuffs           = Bool(panel, "Enable player buffs",                      true)
     member val EnablePlushiesFalling       = Bool(panel, "Enable plushies falling on the main menu", true)
     member val EnableSpecialBossHealthBars = Bool(panel, "Enable special boss health bars",          true)
@@ -12,6 +11,8 @@ type BananaStudioPanel(parentPanel) as panel =
     member val MinosOverrideChance                = FloatSlider(panel, "Override boss with minos chance",           (0f, 100f), 55f, 0)
     member val ReplaceDoorTexturesWithMemesChance = FloatSlider(panel, "Chance to replace door with meme textures", (0f, 100f), 75f, 0)
 
+    member val EnableAdsOnDeath = Bool(panel, "Enable ads on death", true)
+    member val ShowAdsChance = FloatSlider(panel, "Chance of ads being shown", (0f, 100f), 10f, 0)
 
     member val EvilV1Header = Header(panel,           "Evil V1 Settings")
     member val EnableEVILV1 = Bool(panel,             "Enable evil V1", true)

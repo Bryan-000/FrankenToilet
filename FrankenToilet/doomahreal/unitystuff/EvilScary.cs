@@ -113,11 +113,7 @@ public class EvilScary : MonoBehaviour
         yield return new WaitForSeconds(playerHpKillDelay);
 
         jumpscareObject.SetActive(false);
-
-        yield return new WaitForSeconds(30f);
-        paused = false;
-
-        enabled = false;
+        Destroy(gameObject);
     }
 
     void OnTriggerEnter(Collider other)

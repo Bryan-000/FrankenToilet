@@ -72,7 +72,7 @@ public class Implosion : MonoBehaviour
 
         if (Vector3.Distance(NewMovement.Instance.transform.position, transform.position) <= size / 2)
         {
-            NewMovement.Instance.GetHurt(100000, false);
+            NewMovement.Instance.GetHurt(70, false);
         }
 
         CameraController.Instance.CameraShake(5);
