@@ -13,7 +13,7 @@ public class NewMovementPatcher
     [HarmonyPatch(nameof(NewMovement.Start))]
     public static void ChangeSSJMaxFrame(NewMovement __instance)
     {
-        if (ConfigManager.Greycsont.ChangeSsjMaxFrames.value)
+        if (!ConfigManager.Greycsont.ChangeSsjMaxFrames)
             __instance.ssjMaxFrames = 10f;
     }
 }

@@ -8,7 +8,7 @@ namespace FrankenToilet.earthling;
 [HarmonyPatch(typeof(FistControl))]
 public static class FistControlPatches
 {
-    public static bool ShouldSwap => ConfigManager.Earthling.SwapFistsIHateU.value;
+    public static bool ShouldSwap => !ConfigManager.Earthling.SwapFistsIHateU;
 
     [HarmonyPrefix]
     [HarmonyPatch("UpdateFistIcon")]

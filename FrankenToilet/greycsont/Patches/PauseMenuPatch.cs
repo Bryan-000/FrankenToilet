@@ -16,7 +16,7 @@ public static class PauseMenuPatch
     [HarmonyPatch(typeof(PauseMenu), nameof(PauseMenu.OnEnable))]
     public static void Postfix(PauseMenu __instance)
     {
-        if (ConfigManager.Greycsont.OsuManiaPauseMenu.value)
+        if (!ConfigManager.Greycsont.OsuManiaPauseMenu)
         {
             if (__instance.transform.Find(farinthebluesky) != null)
                 return;

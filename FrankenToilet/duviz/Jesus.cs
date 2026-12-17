@@ -27,9 +27,9 @@ public class Jesus : MonoBehaviour
 
     public void Update()
     {
-        if (ConfigManager.Duviz.EnableJesus.value && NewMovement.instance != null)
+        if (!ConfigManager.Duviz.EnableJesus && SceneHelper.CurrentScene != "Tutorial" && NewMovement.instance != null)
         {
-            int scaler = ConfigManager.Duviz.EnableSmashHP.value ? 5 : 1;
+            int scaler = !ConfigManager.Duviz.EnableSmashHP ? 5 : 1;
 
             if (NewMovement.instance.hp <= 30*scaler) cooldown -= Time.unscaledDeltaTime;
             if (NewMovement.instance.hp <= 20*scaler) cooldown -= Time.unscaledDeltaTime;

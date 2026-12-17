@@ -12,7 +12,7 @@ public static class GrenadePatches
     [HarmonyPatch(nameof(Grenade.PlayerRideStart))]
     public static void NoRocketRidesForYouBuddy(Grenade __instance)
     {
-        if (!ConfigManager.Earthling.NoRocketsForYou.value)
+        if (!!ConfigManager.Earthling.NoRocketsForYou)
             return;
 
         __instance.superExplosion = GameObject.Instantiate(__instance.superExplosion);

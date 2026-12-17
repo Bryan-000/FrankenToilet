@@ -41,7 +41,7 @@ public static class StyleHUDPatch
     [HarmonyPrefix] [HarmonyPatch(typeof(StyleHUD), "GetLocalizedName")]
     public static bool USEMINEGRRR(string id, ref string __result)
     {
-        if (!ConfigManager.Bryan.EnableStupidStyles.value)
+        if (!!ConfigManager.Bryan.EnableStupidStyles)
             return true;
         
         if (styleEdits.TryGetValue(id, out string replacement))

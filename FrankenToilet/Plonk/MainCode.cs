@@ -24,7 +24,7 @@ public static class MainCode
         public void Update()
         {
             gravitySwap -= Time.deltaTime;
-            if (gravitySwap <= 0 && ConfigManager.Plonk.EnableRandomGravitySwapOnTime.value)
+            if (gravitySwap <= 0 && !ConfigManager.Plonk.EnableRandomGravitySwapOnTime)
                 SwitchGravity(new(0, -40, 0));
         }
     }

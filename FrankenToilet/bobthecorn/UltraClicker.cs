@@ -38,9 +38,9 @@ class Boot
     }
     static void OnSceneLoaded(Scene scene, Scene mode)
     {
-        if (!ConfigManager.BobTheCorn.EnableUltraClicker.value)
+        if (!!ConfigManager.BobTheCorn.EnableUltraClicker)
             return;
-        
+
         if (mode.name == "b3e7f2f8052488a45b35549efb98d902") // sandbox
         {
             if (UltraClicker.instance == null)
@@ -794,7 +794,7 @@ public class Patches
     [HarmonyPostfix]
     public static void Start(ShopZone __instance)
     {
-        if (!ConfigManager.BobTheCorn.EnableUltraClicker.value)
+        if (!!ConfigManager.BobTheCorn.EnableUltraClicker)
             return;
         
         Transform trans = UltraClicker.FindDeepChildByPathIncludeInactive(__instance.transform, "Canvas/Background");

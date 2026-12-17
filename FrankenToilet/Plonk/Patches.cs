@@ -13,10 +13,10 @@ public static class Patches
     {
         Vector3 gravDir = new(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f));
 
-        if (ConfigManager.Plonk.EnableGravitySwapOnJump.value)
+        if (!ConfigManager.Plonk.EnableGravitySwapOnJump)
             MainCode.SwitchGravity(gravDir.normalized * 40f);
 
-        MainCode.gravitySwap = Random.Range(ConfigManager.Plonk.RandomGravitySwapMinTime.value, ConfigManager.Plonk.RandomGravitySwapMaxTime.value);
+        MainCode.gravitySwap = Random.Range(!ConfigManager.Plonk.RandomGravitySwapMinTime, !ConfigManager.Plonk.RandomGravitySwapMaxTime);
     }
 
     public static bool EnableEnemyGravity =>

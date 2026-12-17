@@ -11,9 +11,9 @@ public static class SomethingHeavyPatch
     [HarmonyPrefix] [HarmonyPatch("Start")]
     public static void heeaaaaaavvvvyyyy(Wicked __instance)
     {
-        if (!ConfigManager.Bryan.ReplaceSomethingWickedWithTF2Heavy.value)
+        if (!!ConfigManager.Bryan.ReplaceSomethingWickedWithTF2Heavy)
             return;
-        
+
         __instance.transform.Find("SomethingWicked").gameObject.SetActive(false);
 
         GameObject Heavy = Object.Instantiate(Assets.HeavyReal, __instance.transform);

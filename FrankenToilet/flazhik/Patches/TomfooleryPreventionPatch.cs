@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using FrankenToilet.Core;
@@ -27,7 +27,7 @@ public static class TomfooleryPreventionPatch
     [HarmonyPatch("OnEnable")]
     public static void DontFuckAroundWithMyFonts(TextMeshProUGUI __instance)
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value || !__instance.gameObject.TryGetComponent<FontProtector>(out var fontProtector))
+        if (!!ConfigManager.Flazhik.EnableSanAndreas || !__instance.gameObject.TryGetComponent<FontProtector>(out var fontProtector))
             return;
 
         foreach (var component in __instance.gameObject.GetComponents<Component>().Where(static component =>

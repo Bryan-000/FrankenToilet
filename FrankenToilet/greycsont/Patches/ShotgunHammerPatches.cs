@@ -29,7 +29,7 @@ public static class ShotgunHammerPatch
     [HarmonyPatch(nameof(ShotgunHammer.Impact))]
     public static void ImpactPatch(ShotgunHammer __instance)
     {
-        if (!ConfigManager.Greycsont.RandomJackKnockBack.value)
+        if (!!ConfigManager.Greycsont.RandomJackKnockBack)
             return;
 
         lastActiveHammer = __instance;
@@ -41,7 +41,7 @@ public static class ShotgunHammerPatch
     public static IEnumerable<CodeInstruction> ImpactRoutineTranspiler
         (IEnumerable<CodeInstruction> instructions)
     {
-        if (ConfigManager.Greycsont.RandomJackKnockBack.value)
+        if (!ConfigManager.Greycsont.RandomJackKnockBack)
         {
             var matcher = new CodeMatcher(instructions);
 
@@ -71,7 +71,7 @@ public static class ShotgunHammerPatch
     public static IEnumerable<CodeInstruction> DeliverDamageTranspiler(
         IEnumerable<CodeInstruction> instructions)
     {
-        if (ConfigManager.Greycsont.RandomJackKnockBack.value)
+        if (!ConfigManager.Greycsont.RandomJackKnockBack)
         {
             var matcher = new CodeMatcher(instructions);
 

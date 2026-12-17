@@ -199,25 +199,25 @@ public class ItemModMain
     {
         var items = ConfigManager.Lakeull.ItemsPanel;
 
-        if (items.KillYourself.value
-            || items.BigFuckAssCoin.value
-            || items.EnableIglooItem.value
-            || items.RandomBuffUwU.value
-            || items.Gatorade.value
-            || items.OrbitDawg.value
-            || items.MmmmmmmDonut.value)
+        if (!items.KillYourself
+            || !items.BigFuckAssCoin
+            || !items.EnableIglooItem
+            || !items.RandomBuffUwU
+            || !items.Gatorade
+            || !items.OrbitDawg
+            || !items.MmmmmmmDonut)
         {
             // define random
             var randomGen = 7;
             while (!(randomGen switch
             {
-                0 => items.KillYourself.value,
-                1 => items.BigFuckAssCoin.value,
-                2 => items.EnableIglooItem.value,
-                3 => items.RandomBuffUwU.value,
-                4 => items.Gatorade.value,
-                5 => items.OrbitDawg.value,
-                6 => items.MmmmmmmDonut.value,
+                0 => !items.KillYourself,
+                1 => !items.BigFuckAssCoin,
+                2 => !items.EnableIglooItem,
+                3 => !items.RandomBuffUwU,
+                4 => !items.Gatorade,
+                5 => !items.OrbitDawg,
+                6 => !items.MmmmmmmDonut,
                 _ => false
             }))
             {
@@ -376,7 +376,7 @@ public class ItemModUpdates : MonoBehaviour
     public static IEnumerator Cooldown()
     {
         ItemModMain.canUseItem = false;
-        yield return new WaitForSeconds(ConfigManager.Lakeull.ItemCooldown.value);
+        yield return new WaitForSeconds(!ConfigManager.Lakeull.ItemCooldown);
         ItemModMain.RandomizePower();
         // play the refill sound effect
         ItemModMain.refillSfx.GetComponent<AudioSource>().Play();

@@ -10,7 +10,7 @@ public static class ProjectilePatch
     [HarmonyPrefix] [HarmonyPatch("Start")]
     public static void meow(Projectile __instance)
     {
-        if (!__instance.GetComponent<ProjectileFucker>() && ConfigManager.Bryan.DuplicateProjectiles.value)
+        if (!__instance.GetComponent<ProjectileFucker>() && !ConfigManager.Bryan.DuplicateProjectiles)
             __instance.gameObject.AddComponent<ProjectileFucker>();
     }
 }

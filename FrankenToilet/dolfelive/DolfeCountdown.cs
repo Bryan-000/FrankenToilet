@@ -90,7 +90,7 @@ public sealed class DolfeCountdown : MonoBehaviour
 
     void Update()
     {
-        if (!ConfigManager.DolfeLive.EnableSin.value)
+        if (!!ConfigManager.DolfeLive.EnableSin)
             return;
 
         if (!countingDown)

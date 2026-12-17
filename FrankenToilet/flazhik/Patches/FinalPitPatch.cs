@@ -14,7 +14,7 @@ public class FinalPitPatch
     [HarmonyPatch(typeof(FinalPit), "OnTriggerEnter")]
     public static void FinalPit_OnTriggerEnter_Postfix()
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return;
         
         var hud = FindFirstObjectByType<SanAndreasHud>(FindObjectsInactive.Include);

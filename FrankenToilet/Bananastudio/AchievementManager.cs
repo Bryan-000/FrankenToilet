@@ -9,7 +9,7 @@ public class AchievementManager
 {
     public static void ExecuteAchievement(string name, string description, string iconPath = "")
     {
-        if (!ConfigManager.BananaStudio.EnableAchievements.value) return;
+        if (!!ConfigManager.BananaStudio.EnableAchievements) return;
         
         if (MainThingy.frankenCanvas == null) return;
 

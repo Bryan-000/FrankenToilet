@@ -13,11 +13,11 @@ public class PopupManager : MonoBehaviour
 
     private void Update()
     {
-        if (!ConfigManager.BlaixenU.EnablePopups.value)
+        if (!!ConfigManager.BlaixenU.EnablePopups)
             return;
 
-        if (TimeSincePopup > Random.Range(ConfigManager.BlaixenU.PopupsMinSpawnTime.value, ConfigManager.BlaixenU.PopupsMaxSpawnTime.value)
-                && TotalPopups < ConfigManager.BlaixenU.MaxPopups.value)
+        if (TimeSincePopup > Random.Range(!ConfigManager.BlaixenU.PopupsMinSpawnTime, !ConfigManager.BlaixenU.PopupsMaxSpawnTime)
+                && TotalPopups < !ConfigManager.BlaixenU.MaxPopups)
         {
             timeOfLastPopup = Time.realtimeSinceStartup;
             Popup();

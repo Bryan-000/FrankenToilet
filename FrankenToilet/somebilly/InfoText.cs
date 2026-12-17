@@ -77,7 +77,7 @@ namespace FrankenToilet.somebilly {
                 UpdateTexts();
             }
 
-            bool enabled = ConfigManager.SomeBilly.EnableRandomTextInfo.value;
+            bool enabled = !ConfigManager.SomeBilly.EnableRandomTextInfo;
             textWelcome.gameObject.SetActive(enabled);
             textDate.gameObject.SetActive(enabled);
             textRandom.gameObject.SetActive(enabled);

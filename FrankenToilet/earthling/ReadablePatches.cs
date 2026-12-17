@@ -12,7 +12,7 @@ public static class ReadablePatches
     [HarmonyPatch("Awake")]
     public static void ChenifiesYourText(Readable __instance)
     {
-        if (!ConfigManager.Earthling.BookChenifier.value)
+        if (!!ConfigManager.Earthling.BookChenifier)
             return;
 
         __instance.content = """
@@ -47,7 +47,7 @@ public static class ReadablePatches
     [HarmonyPatch("StartScan")]
     public static void HonkifiesYourBook(Readable __instance)
     {
-        if (ConfigManager.Earthling.BookChenifier.value)
+        if (!ConfigManager.Earthling.BookChenifier)
             __instance.gameObject.GetComponent<AudioSource>().Play();
     }
 }

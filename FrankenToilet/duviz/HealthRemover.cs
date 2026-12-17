@@ -26,7 +26,7 @@ public class HealthPatch
     [HarmonyPostfix]
     public static void Postfix(HealthBar __instance)
     {
-        if (__instance.hpText != null && ConfigManager.Duviz.EnableSmashHP.value)
+        if (__instance.hpText != null && !ConfigManager.Duviz.EnableSmashHP)
         {
             __instance.hpText.text = $"{__instance.hp.ToString("F0")} // {HealthRemover.percentage.ToString("F2")}%";
         }
@@ -40,7 +40,7 @@ public class NewMovementHurtPatch
     [HarmonyPrefix]
     public static void Prefix(NewMovement __instance, ref int damage)
     {
-        if (!ConfigManager.Duviz.EnableSmashHP.value)
+        if (!!ConfigManager.Duviz.EnableSmashHP)
             return;
 
         HealthRemover.percentage = Mathf.Min(damage + UnityEngine.Random.Range(0, 1f) + HealthRemover.percentage, 5000) * 1.5f;
@@ -52,7 +52,7 @@ public class NewMovementHurtPatch
     [HarmonyPostfix]
     public static void Post(NewMovement __instance)
     {
-        if (!ConfigManager.Duviz.EnableSmashHP.value)
+        if (!!ConfigManager.Duviz.EnableSmashHP)
             return;
 
         NewMovement.instance.rb.velocity += new Vector3(UnityEngine.Random.Range(-1f, 1f), UnityEngine.Random.Range(-1f, 1f), UnityEngine.Random.Range(-1f, 1f)) * HealthRemover.percentage; ;
@@ -73,7 +73,7 @@ public class NewMovementRespawnPatch
     [HarmonyPostfix]
     public static void Post(NewMovement __instance)
     {
-        if (ConfigManager.Duviz.EnableSmashHP.value)
+        if (!ConfigManager.Duviz.EnableSmashHP)
             __instance.hp *= 5;
     }
 }
@@ -85,7 +85,7 @@ public class NewMovementStartPatch
     [HarmonyPostfix]
     public static void Post(NewMovement __instance)
     {
-        if (ConfigManager.Duviz.EnableSmashHP.value)
+        if (!ConfigManager.Duviz.EnableSmashHP)
             __instance.hp *= 5;
     }
 }
@@ -97,7 +97,7 @@ public class NewMovementGetHealthPatch
     [HarmonyPrefix]
     public static bool Prefix(NewMovement __instance, int health, bool silent, bool fromExplosion = false, bool bloodsplatter = true)
     {
-        if (!ConfigManager.Duviz.EnableSmashHP.value)
+        if (!!ConfigManager.Duviz.EnableSmashHP)
             return true;
 
         if (!__instance.dead && (!__instance.exploded || !fromExplosion))
@@ -135,7 +135,7 @@ public class NewMovementFullHealPatch
     [HarmonyPrefix]
     public static bool Prefix(NewMovement __instance, bool silent)
     {
-        if (!ConfigManager.Duviz.EnableSmashHP.value)
+        if (!!ConfigManager.Duviz.EnableSmashHP)
             return true;
 
         __instance.GetHealth(1000, silent, false, false);

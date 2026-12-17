@@ -12,7 +12,7 @@ public class EnemyIdentifierPatches
     [HarmonyPostfix]
     [HarmonyPatch("Start")]
     public static void MakeFilthBlue(EnemyIdentifier __instance) {
-        if (__instance.enemyType != EnemyType.Filth || !ConfigManager.Earthling.EnableBlueFilth.value)
+        if (__instance.enemyType != EnemyType.Filth || !!ConfigManager.Earthling.EnableBlueFilth)
             return;
 
         string texture1 = "Assets/Bundles/toiletonfire/filthmouthopen.png";
@@ -41,7 +41,7 @@ public class EnemyIdentifierPatches
     [HarmonyPatch("Death", new Type[]{typeof(bool)})]
     public static void SpawnFishOnDeath(EnemyIdentifier __instance)
     {
-        if (__instance.dead || !ConfigManager.Earthling.SpawnFishOnKill.value) return;
+        if (__instance.dead || !!ConfigManager.Earthling.SpawnFishOnKill) return;
 
         FishObject fish = FishProvider.GetRandomFish();
         ItemIdentifier fishPickup = FishProvider.CreateFishPickup(fish);

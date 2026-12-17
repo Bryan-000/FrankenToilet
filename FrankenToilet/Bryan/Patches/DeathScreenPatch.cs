@@ -11,7 +11,7 @@ public static class DeathScreenPatch
     [HarmonyPostfix] [HarmonyPatch("Start")]
     public static void oiweoufjds(LaughingSkull __instance)
     {
-        if (!ConfigManager.Bryan.EnableCustomSkullDeathScreen.value)
+        if (!!ConfigManager.Bryan.EnableCustomSkullDeathScreen)
             return;
 
         __instance.GetComponent<Animator>().runtimeAnimatorController = Assets.LaughingAnim;
@@ -50,7 +50,7 @@ public class LaughLaugh : MonoBehaviour
     {
         Aud.Play();
 
-        bool trans = Random.Range(1, 101) <= (int)ConfigManager.Bryan.TransFlagOnDeathScreenChance.value;
+        bool trans = Random.Range(1, 101) <= (int)!ConfigManager.Bryan.TransFlagOnDeathScreenChance;
         Skull.color = trans ? Color.black : Color.white;
         Background.color = trans ? Color.white : Color.black;
     }

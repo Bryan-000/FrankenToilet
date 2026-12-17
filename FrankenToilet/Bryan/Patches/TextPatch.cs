@@ -13,7 +13,7 @@ public static class TextMeshProUGUIPatch
     [HarmonyPrefix] [HarmonyPatch("Awake")] [HarmonyPatch("OnEnable")]
     public static void ChangeFontAndFUck(TextMeshProUGUI __instance)
     {
-        if (!ConfigManager.Bryan.ReplaceTextFonts.value)
+        if (!!ConfigManager.Bryan.ReplaceTextFonts)
             return;
         
         __instance.font = Assets.ComicSands ?? __instance.font;
@@ -31,7 +31,7 @@ public static class LegacyTextPatch
     [HarmonyPrefix] [HarmonyPatch("OnEnable")]
     public static void ChangeFontAndFuck(Text __instance)
     {
-        if (!ConfigManager.Bryan.ReplaceTextFonts.value)
+        if (!!ConfigManager.Bryan.ReplaceTextFonts)
             return;
         
         __instance.font = Assets.L_ComicSands ?? __instance.font;

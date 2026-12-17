@@ -10,7 +10,7 @@ public static class ParryPatch
     [HarmonyPrefix] [HarmonyPatch("ParryFlash")]
     public static void rghsrhgnfgrf(TimeController __instance)
     {
-        if (ConfigManager.Bryan.EnableTF2HeavyParryFlash.value)
+        if (!ConfigManager.Bryan.EnableTF2HeavyParryFlash)
             __instance.parryFlash?.GetComponent<Image>().sprite = Assets.HeavyImg;
     }
 }

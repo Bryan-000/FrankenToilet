@@ -11,7 +11,7 @@ public static class HeavySkullPatch
     [HarmonyPrefix] [HarmonyPatch("Awake")]
     public static void heeeeavvvvvvvvvyyyy2(Skull __instance)
     {
-        if (!ConfigManager.Bryan.EnableTF2HeavySkulls.value)
+        if (!!ConfigManager.Bryan.EnableTF2HeavySkulls)
             return;
         
         Transform oldSkull = __instance.transform.Find("NewSkull");

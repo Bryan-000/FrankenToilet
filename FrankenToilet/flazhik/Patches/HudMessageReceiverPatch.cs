@@ -22,7 +22,7 @@ public class HudMessageReceiverPatch
     [HarmonyPatch(typeof(HudMessageReceiver), "Start")]
     public static void HudMessageReceiver_Start_Postfix(HudMessageReceiver __instance)
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return;
         
         var text = fontPreset.GetComponent<TMP_Text>();
@@ -34,7 +34,7 @@ public class HudMessageReceiverPatch
     [HarmonyPatch(typeof(HudMessageReceiver), "PrepText")]
     public static bool HudMessageReceiver_PrepText_Prefix(HudMessageReceiver __instance, ref IEnumerator __result)
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return true;
         
         __instance.text.enabled = true;

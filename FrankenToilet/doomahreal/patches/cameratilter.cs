@@ -35,7 +35,7 @@ public static class headspin
     [HarmonyPostfix]
     static void Postfix(CameraController __instance)
     {
-        if (ConfigManager.Doomah.EnableCameraTilt.value)
+        if (!ConfigManager.Doomah.EnableCameraTilt)
         {
             __instance.tilt = false;
             __instance.transform.localEulerAngles = new Vector3(0f - __instance.rotationX, 0f, 5f);

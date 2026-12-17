@@ -14,7 +14,7 @@ public class FinalDoorPatch
     [HarmonyPatch(typeof(FinalDoor), "Open")]
     public static bool FinalDoor_Open_Prefix(FinalDoor __instance)
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return true;
         
         var finalRoom = __instance.transform.parent;

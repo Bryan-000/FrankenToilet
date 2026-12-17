@@ -28,23 +28,23 @@ public static class Femboy
 
         SceneManager.sceneLoaded += (_, _) =>
         {
-            fuckText = UnityRandom.Range(1, 101) <= ConfigManager.Bryan.TextFuckChance.value;
+            fuckText = UnityRandom.Range(1, 101) <= !ConfigManager.Bryan.TextFuckChance;
 
             switch (SceneHelper.CurrentScene)
             {
-                case "Main Menu" when ConfigManager.Bryan.ReplaceUltrakillTitleImages.value:
+                case "Main Menu" when !ConfigManager.Bryan.ReplaceUltrakillTitleImages:
                     FindObject<Image>("Canvas/Main Menu (1)/LeftSide/Title").sprite = Assets.ulakill;
                 break;
 
-                case "Level 0-1" when ConfigManager.Bryan.ReplaceUltrakillTitleImages.value:
+                case "Level 0-1" when !ConfigManager.Bryan.ReplaceUltrakillTitleImages:
                     FindObject<Image>("Canvas/HurtScreen/Title Sound/Image").sprite = Assets.UlraKil;
                 break;
 
-                case "Level 7-1" when ConfigManager.Bryan.Replace7_1Flash.value:
+                case "Level 7-1" when !ConfigManager.Bryan.Replace7_1Flash:
                     FindObject<Image>("Canvas/HurtScreen/White").sprite = Assets.Flash;
                 break;
 
-                case "Level 2-1" when ConfigManager.Bryan.EnableBridgeBurnerTransLighting.value:
+                case "Level 2-1" when !ConfigManager.Bryan.EnableBridgeBurnerTransLighting:
                     Transform Room1Lighting = FindObject<Transform>("1 - New Opener/1 Nonstuff/Lighting");
                     Room1Lighting.GetChild(0).GetComponent<Light>().color = new(0f, 0.8f, 1f, 1f);
                     Room1Lighting.GetChild(1).GetComponent<Light>().color = new(0.86f, 0f, 0.5f, 1f);
@@ -75,7 +75,7 @@ public static class Femboy
                 break;
             }
 
-            if (SceneHelper.CurrentScene != "Intro" && ConfigManager.Bryan.ReplaceVideos.value)
+            if (SceneHelper.CurrentScene != "Intro" && !ConfigManager.Bryan.ReplaceVideos)
             {
                 foreach (VideoPlayer vid in UnityObject.FindObjectsOfType<VideoPlayer>(true))
                     VideoPatch.ReplaceVideo(vid);
@@ -83,7 +83,7 @@ public static class Femboy
 
             try
             {
-                if (ConfigManager.Bryan.ReplaceHUDTabName.value)
+                if (!ConfigManager.Bryan.ReplaceHUDTabName)
                     FindObject<TextMeshProUGUI>("Canvas/Level Stats Controller/Level Stats (1)/Style Title").text = "AURA";
             }
             catch { }

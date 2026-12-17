@@ -22,7 +22,7 @@ namespace FrankenToilet.somebilly {
         }
 
         public static GameObject DoConfetti() {
-            if (!ConfigManager.SomeBilly.EnableUltrakillStyleConfetti.value) {
+            if (!!ConfigManager.SomeBilly.EnableUltrakillStyleConfetti) {
                 return null;
             }
 

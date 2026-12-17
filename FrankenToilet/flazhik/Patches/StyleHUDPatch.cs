@@ -18,7 +18,7 @@ public class StyleHUDPatch
     [HarmonyPatch(typeof(StyleHUD), "Start")]
     public static void StyleHUD_Start_Postfix(StyleHUD __instance, ref Vector3 ___defaultPos, GameObject ___styleHud)
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return;
 
         // Adjust StyleHUD position

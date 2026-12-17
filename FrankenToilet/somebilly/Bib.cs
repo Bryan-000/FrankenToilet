@@ -60,7 +60,7 @@ namespace FrankenToilet.somebilly {
 
         // minotaur is added twice because
         public void AddAndPlayVoice(GameObject obj, AudioClip voice, float volume = 0.65f) {
-            if (voice == null || !ConfigManager.SomeBilly.EnableVoiceNarration.value) {
+            if (voice == null || !!ConfigManager.SomeBilly.EnableVoiceNarration) {
                 return;
             }
 

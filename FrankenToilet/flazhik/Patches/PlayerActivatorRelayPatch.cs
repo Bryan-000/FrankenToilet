@@ -14,7 +14,7 @@ public class PlayerActivatorRelayPatch
     [HarmonyPatch(typeof(PlayerActivatorRelay), "Activate")]
     public static void PlayerActivatorRelay_Activate_Postfix()
     {
-        if (!ConfigManager.Flazhik.EnableSanAndreas.value)
+        if (!!ConfigManager.Flazhik.EnableSanAndreas)
             return;
         
         var hud = FindFirstObjectByType<SanAndreasHud>(FindObjectsInactive.Include);

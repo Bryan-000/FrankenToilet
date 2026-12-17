@@ -15,12 +15,12 @@ public static class Startlevelpatch
     [HarmonyPostfix]
     public static void Postfix()
     {
-        if (!ConfigManager.Doomah.EnableEvilScary.value)
+        if (!!ConfigManager.Doomah.EnableEvilScary)
             return;
         
         _evilStartCounter++;
         LogHelper.LogInfo($"Evil Scary Round Start Counter: {_evilStartCounter}");
-        if (_evilStartCounter < ConfigManager.Doomah.EvilScaryStartCounter.value)
+        if (_evilStartCounter < !ConfigManager.Doomah.EvilScaryStartCounter)
             return;
 
         var bundle = IMLOADINGITSOHARDDDD.thegrundle;

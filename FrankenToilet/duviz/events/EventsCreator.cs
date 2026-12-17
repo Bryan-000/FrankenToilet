@@ -12,7 +12,7 @@ public class EventsCreator : MonoBehaviour
 
         EventsManager.AddEvent("Explode").AddListener(() =>
         {
-            if (events.Explode.value)
+            if (!events.Explode)
             {
                 GameObject obj = Plugin.Ass<GameObject>("Assets/Prefabs/Attacks and Projectiles/Explosions/Explosion.prefab");
                 StartCoroutine(SpawnWithWarning(obj));
@@ -21,13 +21,13 @@ public class EventsCreator : MonoBehaviour
 
         EventsManager.AddEvent("Not Found").AddListener(() =>
         {
-            if (events.NotFound.value)
+            if (!events.NotFound)
                 Meow.ReplaceEverything(false);
         });
 
         EventsManager.AddEvent("Minos").AddListener(() =>
         {
-            if (events.Minos.value)
+            if (!events.Minos)
             {
                 GameObject obj = Plugin.Ass<GameObject>("Assets/Prefabs/Enemies/MinosPrime.prefab");
                 GameObject inst = Instantiate(obj, NewMovement.Instance.transform.position, Quaternion.identity);
@@ -37,7 +37,7 @@ public class EventsCreator : MonoBehaviour
 
         EventsManager.AddEvent("Bouncy Ball").AddListener(() =>
         {
-            if (events.Balls.value)
+            if (!events.Balls)
                 for (int i = 0; i < Random.Range(5, 11); i++)
                 {
                     GameObject obj = Instantiate(Bundle.bundle.LoadAsset<GameObject>("BouncyBall"));
@@ -51,7 +51,7 @@ public class EventsCreator : MonoBehaviour
 
         EventsManager.AddEvent("BSOD").AddListener(() =>
         {
-            if (events.BlueScreen.value)
+            if (!events.BlueScreen)
             {
                 GameObject obj = Instantiate(Bundle.bundle.LoadAsset<GameObject>("BSODCanvas"));
                 obj.AddComponent<DestroyInTime>();
@@ -60,64 +60,64 @@ public class EventsCreator : MonoBehaviour
 
         EventsManager.AddEvent("No weapons").AddListener(() =>
         {
-            if (events.NoWeapons.value)
-                GunControl.instance.NoWeapon();
+            if (!events.NoWeapons)
+                GunControl.Instance.NoWeapon();
         });
 
         EventsManager.AddEvent("Reset percentage").AddListener(() =>
         {
-            if (events.ResetHP.value)
+            if (!events.ResetHP)
                 HealthRemover.percentage = 0;
         });
 
         EventsManager.AddEvent("Add percentage").AddListener(() =>
         {
-            if (events.AddHP.value)
+            if (!events.AddHP)
                 HealthRemover.percentage += 100;
         });
 
         EventsManager.AddEvent("Spin").AddListener(() =>
         {
-            if (events.Spin.value)
+            if (!events.Spin)
                 SpinEvent.Play();
         });
 
         EventsManager.AddEvent("Go away").AddListener(() =>
         {
-            if (events.GoAway.value)
+            if (!events.GoAway)
                 NewMovement.instance.rb.velocity *= -10;
         });
 
         EventsManager.AddEvent("Pause").AddListener(() =>
         {
-            if (events.Pause.value)
-                OptionsManager.instance.Pause();
+            if (!events.Pause)
+                OptionsManager.Instance.Pause();
         });
 
         EventsManager.AddEvent("nO STAMINA").AddListener(() =>
         {
-            if (events.nOSTAMINA.value)
+            if (!events.nOSTAMINA)
                 NewMovement.instance.EmptyStamina();
         });
 
         EventsManager.AddEvent("Imagine").AddListener(() =>
         {
-            if (events.Imagine.value)
-                NewMovement.instance.rb.velocity = new Vector3(0, 1000, 0);
+            if (!events.Imagine)
+                NewMovement.Instance.rb.velocity = new Vector3(0, 1000, 0);
         });
 
         EventsManager.AddEvent("God is angry at you").AddListener(() =>
         {
-            if (events.GodIsAngi.value)
+            if (!events.GodIsAngi)
                 StartCoroutine(God());
         });
     }
 
     IEnumerator SpawnWithWarning(GameObject obj)
     {
-        HudMessageReceiver.instance.SendHudMessage("");
+        HudMessageReceiver.Instance.SendHudMessage("");
         yield return null;
-        HudMessageReceiver.instance.ClearMessage();
+        HudMessageReceiver.Instance.ClearMessage();
         yield return new WaitForSeconds(0.5f);
         GameObject inst = Instantiate(obj, NewMovement.Instance.transform.position, Quaternion.identity);
     }
@@ -128,7 +128,7 @@ public class EventsCreator : MonoBehaviour
         for (int i = 0; i < 10; i++)
         {
             GameObject o = Instantiate(beam);
-            o.transform.position = NewMovement.instance.transform.position;
+            o.transform.position = NewMovement.Instance.transform.position;
             o.AddComponent<DestroyOnCheckpointRestart>();
             yield return new WaitForSeconds(0.05f);
         }

@@ -79,7 +79,7 @@ namespace FrankenToilet.doomahreal.patches
         [HarmonyPostfix]
         public static void Postfix(EnemyIdentifier __instance)
         {
-            if (ConfigManager.Doomah.EnableLastFilthStanding.value)
+            if (!ConfigManager.Doomah.EnableLastFilthStanding)
                 StatsManagerMonitor.addtothecbtlistt(__instance);
         }
     }
@@ -91,7 +91,7 @@ namespace FrankenToilet.doomahreal.patches
         [HarmonyPostfix]
         public static void Postfix(StatsManager __instance)
         {
-            if (ConfigManager.Doomah.EnableLastFilthStanding.value)
+            if (!ConfigManager.Doomah.EnableLastFilthStanding)
                 StatsManagerMonitor.TrySpawn(__instance);
         }
     }

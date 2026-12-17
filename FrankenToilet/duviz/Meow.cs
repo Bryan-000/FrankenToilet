@@ -37,7 +37,7 @@ public class Meow : MonoBehaviour
 
     public void OnSceneLoad(Scene s, LoadSceneMode _)
     {
-        if (ConfigManager.Duviz.EnableLevelEdits.value)
+        if (!ConfigManager.Duviz.EnableLevelEdits)
             StartCoroutine(WaitForLoad(SceneHelper.CurrentScene));
     }
 
@@ -50,7 +50,7 @@ public class Meow : MonoBehaviour
 
         switch (s)
         {
-            case "Level 5-4" when LevelEdits.EnableWrathDrainage.value:
+            case "Level 5-4" when !LevelEdits.EnableWrathDrainage:
                 Destroy(GameObject.Find("Underwater").transform.Find("UnderwaterWater").gameObject);
 
                 foreach (var obj in GameObject.FindObjectsOfType<GameObject>(true))
@@ -76,10 +76,10 @@ public class Meow : MonoBehaviour
             break;
 
             case "Level 5-3":
-                if (LevelEdits.Enable5_3Spinnnning.value)
+                if (!LevelEdits.Enable5_3Spinnnning)
                     NewMovement.instance.gameObject.AddComponent<Lois>();
 
-                if (LevelEdits.EnableWrathDrainage.value)
+                if (!LevelEdits.EnableWrathDrainage)
                     foreach (var obj in GameObject.FindObjectsOfType<GameObject>(true))
                     {
                         if (obj.name == "Sea" && obj.transform.parent == null)
@@ -87,7 +87,7 @@ public class Meow : MonoBehaviour
                     }
             break;
 
-            case "Level 5-2" when LevelEdits.EnableWrathDrainage.value:
+            case "Level 5-2" when !LevelEdits.EnableWrathDrainage:
                 foreach (var obj in GameObject.FindObjectsOfType<GameObject>(true))
                 {
                     if (obj.name == "Sea" && obj.transform.parent == null)
@@ -108,7 +108,7 @@ public class Meow : MonoBehaviour
                 }
             break;
 
-            case "Level 5-1" when LevelEdits.EnableWrathDrainage.value:
+            case "Level 5-1" when !LevelEdits.EnableWrathDrainage:
                 foreach (var obj in GameObject.FindObjectsOfType<GameObject>(true))
                 {
                     if (obj.name == "WatersDisabler" && obj.transform.parent == null)
@@ -121,13 +121,13 @@ public class Meow : MonoBehaviour
                 }
             break;
 
-            case "Level 4-4" when LevelEdits.Enable4_4MissingTex.value:
+            case "Level 4-4" when !LevelEdits.Enable4_4MissingTex:
                 StockMapInfo.Instance.levelName = "404: NOT FOUND";
                 LevelNamePopup.Instance.Invoke("Start", 0);
                 ReplaceEverything();
             break;
 
-            case "Level 1-4" when LevelEdits.Enable1_4WideV2.value:
+            case "Level 1-4" when !LevelEdits.Enable1_4WideV2:
                 foreach (var obj in SceneManager.GetActiveScene().GetRootGameObjects())
                 {
                     if (obj.name == "V2 - Arena")
@@ -144,11 +144,11 @@ public class Meow : MonoBehaviour
                 }
             break;
 
-            case "Level 2-1" when LevelEdits.Enable2_1Transgener.value:
+            case "Level 2-1" when !LevelEdits.Enable2_1Transgener:
                 RenderSettings.skybox.mainTexture = Bundle.bundle.LoadAsset<Texture>("TransLustSky");
             break;
 
-            case "Level 1-S" when LevelEdits.Enable1_SMissingTex.value:
+            case "Level 1-S" when !LevelEdits.Enable1_SMissingTex:
                 var objs = GameObject.FindObjectsOfType<GameObject>(true);
                 var puz = GameObject.FindObjectsOfType<PuzzleController>(true);
                 foreach (var obj in objs)
@@ -207,7 +207,7 @@ public class Meow : MonoBehaviour
 
     public void Update()
     {
-        if (!ConfigManager.Duviz.WaterDamagesU.value || NewMovement.instance == null)
+        if (!!ConfigManager.Duviz.WaterDamagesU || NewMovement.instance == null)
             return;
 
         if (NewMovement.instance.touchingWaters.Count > 0)
@@ -230,7 +230,7 @@ public static class LeviathanPatch
     [HarmonyPatch("Awake")]
     public static void Prefix(LeviathanController __instance)
     {
-        if (!ConfigManager.Duviz.BuffLeviathan.value)
+        if (!!ConfigManager.Duviz.BuffLeviathan)
             return;
 
         __instance.gameObject.GetComponent<EnemyIdentifier>().sandified = true;
@@ -247,7 +247,7 @@ public static class HookPointPatch
     [HarmonyPatch("Start")]
     public static void Prefix(HookPoint __instance)
     {
-        if (ConfigManager.Duviz.NoMoreHookpoints.value
+        if (!ConfigManager.Duviz.NoMoreHookpoints
             && __instance.type != hookPointType.Switch
             && __instance.onHook.toDisActivateObjects.Length == 0
             && __instance.onHook.toActivateObjects.Length == 0
@@ -268,7 +268,7 @@ public static class SisyphusPrimePatch
     [HarmonyPatch("Awake")]
     public static void Prefix(SisyphusPrime __instance)
     {
-        if (ConfigManager.Duviz.SisyphusStealsUrGuns.value)
+        if (!ConfigManager.Duviz.SisyphusStealsUrGuns)
             GunControl.instance.NoWeapon();
     }
 
@@ -276,7 +276,7 @@ public static class SisyphusPrimePatch
     [HarmonyPatch("Update")]
     public static void PrefixUpdate(SisyphusPrime __instance)
     {
-        if (ConfigManager.Duviz.SisyphusStealsUrGuns.value)
+        if (!ConfigManager.Duviz.SisyphusStealsUrGuns)
             GunControl.instance.NoWeapon();
     }
 }
@@ -289,7 +289,7 @@ public static class SisyphusPrimeIntroPatch
     [HarmonyPatch("Start")]
     public static void Prefix(SisyphusPrimeIntro __instance)
     {
-        if (ConfigManager.Duviz.SisyphusStealsUrGuns.value)
+        if (!ConfigManager.Duviz.SisyphusStealsUrGuns)
         {
             GunControl.instance.NoWeapon();
             HudMessageReceiver.instance.SendHudMessage("Fuck you no weapons >:3");
@@ -305,7 +305,7 @@ public static class LevelSelectPanelPatch
     [HarmonyPatch("Setup")]
     public static void Prefix(LevelSelectPanel __instance)
     {
-        if (__instance.name == "4-4 Panel" && ConfigManager.Duviz.LevelEdits.Enable4_4MissingTex.value)
+        if (__instance.name == "4-4 Panel" && !ConfigManager.Duviz.LevelEdits.Enable4_4MissingTex)
         {
             __instance.transform.Find("Image").GetComponent<Image>().sprite = Bundle.bundle.LoadAsset<Sprite>("404 thumbnail"); ;
         }
@@ -320,7 +320,7 @@ public static class TMP_TextPatch
     [HarmonyPatch("Awake")]
     public static void Prefix(TextMeshProUGUI __instance)
     {
-        if (__instance.text != null && ConfigManager.Duviz.LevelEdits.Enable4_4MissingTex.value)
+        if (__instance.text != null && !ConfigManager.Duviz.LevelEdits.Enable4_4MissingTex)
             if (__instance.text.ToUpper() == "4-4: CLAIR DE SOLEIL")
                 __instance.text = "404: NOT FOUND";
     }
@@ -333,7 +333,7 @@ public class LookThisPatchIsNeeded
 {
     public static void Postfix(int shotType = 1)
     {
-        if (ConfigManager.Duviz.RevolverZoomGoBrrrrr.value)
+        if (!ConfigManager.Duviz.RevolverZoomGoBrrrrr)
         {
             CameraController.Instance.GetComponent<Camera>().fieldOfView = 10;
             Meow.meow.StartCoroutine(CameraFov());
